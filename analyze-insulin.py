@@ -8,7 +8,7 @@ with open("preproinsulin-seq.txt", "r") as f:
     raw_data = f.read()
     
 #eliminar el ORIGIN
-clean_data = re.sub(r"\bORIGING\b", "", raw_data, flags= re.IGNORECASE)
+clean_data = re.sub(r"\bORIGING\b", "", raw_data, flags=re.IGNORECASE)
 
 #Eliminar el terminador de registro
 clean_data = clean_data.replace("//", "")
@@ -34,41 +34,42 @@ if len(clean_data) != 110:
     
     
 #extraemos los primeros 24 caracteres
-lsinsulin = clean_data[0:24]
+linsulin = clean_data[0:24]
 
 #extraemos del caracter 25 al 54
-bsinsulin = clean_data[24:54]
+binsulin = clean_data[24:54]
 
 #extraemos del caracter 55 al 89
-csinsulin = clean_data[54:89]
+cinsulin = clean_data[54:89]
 
 #extraemos del caracter 90 al 110
-asinsulin = clean_data[89:110]
+ainsulin = clean_data[89:110]
 
 #creamos los diferentes archivos
 with open("lsinsulin-seq-clean.txt", "w") as f:
-    f.write(lsinsulin)
+    f.write(linsulin)
     
 with open("lsinsulin-seq-clean.txt", "w") as f:
-    f.write(bsinsulin)
+    f.write(binsulin)
     
 with open("lsinsulin-seq-clean.txt", "w") as f:
-    f.write(csinsulin)
+    f.write(cinsulin)
     
 with open("lsinsulin-seq-clean.txt", "w") as f:
-    f.write(asinsulin)
+    f.write(ainsulin)
     
     
 #verificamos el tamaño de caracteres
-print("linsulin =", len(lsinsulin))
+print("linsulin =", len(linsulin))
 
-print("binsulin =", len(bsinsulin))
+print("binsulin =", len(binsulin))
 
-print("cinsulin =", len(csinsulin))
+print("cinsulin =", len(cinsulin))
 
-print("ainsulin =", len(asinsulin))
+print("ainsulin =", len(ainsulin))
 
 insulin = binsulin + ainsulin
+
 #total de insulina
 print("insulina procesada = ", len(insulin))
 
